@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>دوره‌های من</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='mycourses.css') }}">
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <h1>دوره‌های من</h1>
+      <a href="/dashboard" class="back-btn">← بازگشت به داشبورد</a>
+    </div>
+
+    {% if my_courses %}
+      {% for course in my_courses %}
+        <div class="course-item">
+          <div class="course-info">
+            <strong>{{ course.name }}</strong> – شروع: {{ course.start_date }}
+          </div>
+          <form action="/unregister/{{ course.name }}" method="POST">
+            <button type="submit" class="delete-btn">حذف</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>شما هنوز در هیچ دوره‌ای ثبت‌نام نکرده‌اید.</p>
+    {% endif %}
+  </div>
+
+</body>
+</html>

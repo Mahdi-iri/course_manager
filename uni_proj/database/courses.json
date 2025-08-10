@@ -1,0 +1,43 @@
+{
+    "english_learning": {
+        "image": "../static/f_c.jpg",
+        "description": "speack english like a englisg man",
+        "prerequisites": [
+            "math 2"
+        ],
+        "capacity": 30,
+        "remaining": 13,
+        "instructor": "محمود احمدی نژاد",
+        "schedule": [
+            {
+                "day": "شنبه",
+                "start": "20:00",
+                "end": "22:00"
+            }
+        ],
+        "start_date": "1404/10/10"
+    },
+    "خذعبلات": {
+        "image": "../static/images/تیر_سه_شعبه.jpg",
+        "description": "سلام می خوام یه مشت آشغال درون مختون بریزم",
+        "prerequisites": [
+            "بیکاری"
+        ],
+        "capacity": 46,
+        "remaining": 0,
+        "instructor": "کلاه قرمزی",
+        "schedule": [
+            {
+                "day": "شنبه",
+                "start": "20:46",
+                "end": "22:46"
+            },
+            {
+                "day": "پنج‌شنبه",
+                "start": "17:47",
+                "end": "21:47"
+            }
+        ],
+        "start_date": "1404/02/15"
+    }
+}

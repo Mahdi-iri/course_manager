@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>داشبورد کاربر</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    body {
+      direction: rtl;
+      font-family: sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #004466;
+      color: white;
+      padding: 15px 30px;
+    }
+
+    .header .profile {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .header .profile a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      background: rgba(255,255,255,0.1);
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .courses-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .course-card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .course-card:hover {
+      transform: scale(1.02);
+    }
+
+    .course-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+    }
+
+    .course-card h3 {
+      margin: 10px 0;
+      font-size: 18px;
+      padding: 0 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="profile">
+      <span>{{ user_name }}</span>
+      <span>(نقش: {{ session.get('role', 'دانشجو') }})</span>
+      <a href="/edit-profile">ویرایش پروفایل</a>
+      <a href="/dashboard/mycourses">دوره‌های من</a>
+      <a href="/logout">خروج</a>
+      
+    </div>
+    <h2>پرتال دوره‌ها</h2>
+  </div>
+
+  <div class="courses-container">
+    {% for course in courses %}
+      <div class="course-card">
+        <a href="/courses/{{ course.name }}">
+          <img src="{{ course.image }}" alt="{{ course.name }}">
+          <h3>{{ course.name }}</h3>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

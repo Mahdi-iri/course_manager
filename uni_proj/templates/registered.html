@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>ثبت‌نام کاربر</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      direction: rtl;
+      background-color: #f0fdf4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 100px auto;
+      background-color: #ffffff;
+      border: 2px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+      color: #15803d;
+    }
+
+    .message {
+      font-size: 18px;
+      margin: 20px 0;
+      color: #166534;
+    }
+
+    .btn {
+      background-color: #15803d;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-block;
+      margin-top: 30px;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #166534;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🎉 ثبت‌نام موفق بود!</h2>
+    <div class="message">
+      خوش آمدید {{ user_name }}! حساب کاربری شما با موفقیت ایجاد شد.
+    </div>
+
+    <a href="/dashboard" class="btn">ورود به داشبورد</a>
+  </div>
+
+</body>
+</html>

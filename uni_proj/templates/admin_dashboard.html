@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <title>داشبورد مدیر</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      direction: rtl;
+      background-color: #f7f9fc;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background-color: #004466;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header .profile-actions a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .header .profile-actions a:hover {
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .add-course-btn {
+      background-color: #007acc;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 30px;
+      transition: background-color 0.3s;
+    }
+
+    .add-course-btn:hover {
+      background-color: #005ea3;
+    }
+
+    .courses-list {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .courses-list h3 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #004466;
+    }
+
+    .course-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 10px;
+      border-bottom: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    .course-item:last-child {
+      border-bottom: none;
+    }
+
+    .course-name-link {
+      color: #004466;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .course-name-link:hover {
+      color: #007acc;
+      text-decoration: underline;
+    }
+
+    .course-item button.delete-btn {
+      background-color: #d9534f;
+      border: none;
+      color: white;
+      padding: 7px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-size: 14px;
+    }
+
+    .course-item button.delete-btn:hover {
+      background-color: #b52b27;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h2>داشبورد مدیر</h2>
+    <div class="profile-actions">
+      <a href="/dashboard/users">کاربران</a>
+      <a href="/edit-profile">ویرایش پروفایل</a>
+      <a href="/logout">خروج</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <button class="add-course-btn" onclick="location.href='/add-course'">➕ افزودن دوره جدید</button>
+
+    <div class="courses-list">
+      <h3>دوره‌های موجود</h3>
+
+      {% if courses %}
+        {% for course in courses %}
+          <div class="course-item">
+            <a href="/courses/{{ course.name}}" class="course-name-link">{{ course.name }}</a>
+            <button class="delete-btn" onclick="location.href='/delete-course/{{ course.name }}'">حذف</button>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>هیچ دوره‌ای موجود نیست.</p>
+      {% endif %}
+
+    </div>
+  </div>
+
+</body>
+</html>

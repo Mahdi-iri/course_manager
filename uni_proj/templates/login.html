@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>ورود</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="form-box">
+  <h2>ورود</h2>
+  <form method="post" action="/login">
+    <label for="nid">کد ملی</label>
+    <input type="text" id="nid" name="nid" required>
+
+    <label for="password">گذرواژه</label>
+    <input type="password" id="password" name="password" required>
+
+    <button type="submit">ورود</button>
+  </form>
+
+  <div class="link">
+    <p>حساب ندارید؟ <a href="/signup">ثبت‌نام کنید</a></p>
+  </div>
+</div>
+
+</body>
+</html>

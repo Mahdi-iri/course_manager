@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>لیست کاربران</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles_users.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>لیست همه کاربران</h2>
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th>نام کاربر (نقش)</th>
+                    <th>دوره‌های ثبت‌نام‌شده</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for nid, data in users.items() %}
+                <tr>
+                    <td>{{ data.name }} ({{ data.role }})</td>
+                    <td>
+                        {% if data.courses %}
+                            {{ data.courses | join(', ') }}
+                        {% else %}
+                            بدون دوره
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/dashboard" class="back-btn">بازگشت به داشبورد</a>
+    </div>
+</body>
+</html>

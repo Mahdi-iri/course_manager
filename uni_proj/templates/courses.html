@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ course_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">
+</head>
+<body>
+
+  <div class="course-page">
+
+    <div class="top-bar">
+      <a href="/dashboard" class="back-btn">← بازگشت به داشبورد</a>
+    </div>
+
+    <img src="{{ course.image }}" alt="{{ course_name }}" class="course-image">
+    <h1>{{ course_name }}</h1>
+
+    <p class="desc">{{ course.description }}</p>
+
+    <div class="details">
+      <p><strong>مدرس:</strong> {{ course.instructor }}</p>
+      <p><strong>ظرفیت:</strong> {{ course.remaining }} از {{ course.capacity }}</p>
+      <p><strong>تاریخ شروع:</strong> {{ course.start_date }}</p>
+      <p><strong>پیش‌نیازها:</strong>
+        {% if course.prerequisites %}
+          {{ course.prerequisites | join(', ') }}
+        {% else %}
+          ندارد
+        {% endif %}
+      </p>
+      <p><strong>برنامه زمانی:</strong></p>
+      <ul>
+        {% for item in course.schedule %}
+          <li>{{ item.day }} - {{ item.start }} تا {{ item.end }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% if user_role == 'مدیر' %}
+      <div class="registered-users">
+        <h3>کاربران ثبت‌نام‌شده در این دوره:</h3>
+        {% if registered_users %}
+          <ul>
+            {% for user in registered_users %}
+              <li>{{ user }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>هیچ کاربری در این دوره ثبت‌نام نکرده است.</p>
+        {% endif %}
+      </div>
+    {% else %}
+      {% if course.remaining >0 %}
+        <form method="POST" action="/register/{{ course_name }}" class="register-form">
+          <button type="submit" class="register-btn">ثبت‌نام در دوره</button>
+        </form>
+      {% else %}
+        <div class="register-full">
+          ⚠️ ظرفیت این دوره تکمیل شده است.
+        </div>
+      {% endif %}
+    {% endif %}
+
+  </div>
+
+</body>
+</html>

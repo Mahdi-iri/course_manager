@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>ویرایش نمایه</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    function validateForm() {
+      const pass = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+
+      if (pass !== confirm) {
+        alert('گذرواژه و تکرار آن مطابقت ندارند.');
+        return false;
+      }
+      return true;
+    }
+  </script>
+</head>
+<body>
+
+<div class="form-box">
+  <h2>ویرایش نمایه</h2>
+  <form method="post" action="/edit-profile" onsubmit="return validateForm()">
+    <label for="name">نام</label>
+    <input type="text" id="name" name="name" required value="{{ user.name }}">
+
+    <label for="nid">کد ملی</label>
+    <input type="text" id="nid" name="nid" readonly value="{{ user.nid }}">
+
+    <label for="password">گذرواژه جدید</label>
+    <input type="password" id="password" name="password" placeholder="اگر نمی‌خواهید تغییر دهید خالی بگذارید">
+
+    <label for="confirm">تکرار گذرواژه جدید</label>
+    <input type="password" id="confirm" name="confirm_password" placeholder="اگر نمی‌خواهید تغییر دهید خالی بگذارید">
+
+    <button type="submit">ذخیره تغییرات</button>
+  </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>تداخل زمانی</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #fff8f8;
+      color: #b30000;
+      direction: rtl;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 80px auto;
+      background-color: #fff;
+      border: 2px solid #ffdada;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      color: #b30000;
+      margin-bottom: 20px;
+    }
+
+    .conflict-details {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      text-align: right;
+    }
+
+    li {
+      background-color: #ffe6e6;
+      padding: 10px 15px;
+      margin: 5px 0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .back-btn {
+      background-color: #555;
+      color: white;
+      padding: 10px 25px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+      display: inline-block;
+      margin-top: 30px;
+    }
+
+    .back-btn:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>⚠️ تداخل زمانی شناسایی شد</h2>
+    <div class="conflict-details">
+      دوره <strong style="color:#000">{{ new_course }}</strong> با دوره‌های زیر تداخل زمانی دارد:
+    </div>
+
+    <ul>
+      {% for conflict in conflicts %}
+        <li>{{ conflict }}</li>
+      {% endfor %}
+    </ul>
+
+    <a href="/dashboard" class="back-btn">← بازگشت به داشبورد</a>
+  </div>
+
+</body>
+</html>
